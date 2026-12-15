@@ -41,6 +41,7 @@ export function ogCard({ title, subtitle, mode = 'dark', org = false }) {
   const { titleSize, subtitleSize } = fit({ title, subtitle });
   const set = name(title, { x: TEXT_X, y: 300, size: titleSize, colours });
   const sub = run(subtitle, { x: TEXT_X, y: 372, size: subtitleSize, weight: 400 });
+  const label = escapeXml(`${title}: ${subtitle}`);
   const site = run('merfolkjs.com', { x: left, y: 558, size: 30, weight: 600 });
   // The three node shapes of the family's older marks, joined by edges.
   const nodes = `<g transform="translate(${OG.width - left - 196} 522)">
@@ -49,8 +50,8 @@ export function ogCard({ title, subtitle, mode = 'dark', org = false }) {
 <path d="M98 0 120 22 98 44 76 22Z" fill="${LOGO.amber}" stroke="${LOGO.amber}" stroke-width="5" stroke-linejoin="round"/>
 <circle cx="174" cy="22" r="22" fill="${LOGO.pink}"/>
 </g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${OG.width} ${OG.height}" width="${OG.width}" height="${OG.height}" role="img" aria-label="${title}: ${subtitle}">
-<title>${title}: ${subtitle}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${OG.width} ${OG.height}" width="${OG.width}" height="${OG.height}" role="img" aria-label="${label}">
+<title>${label}</title>
 <rect width="${OG.width}" height="${OG.height}" fill="${c.bg}"/>
 <g transform="translate(${left} 150) scale(4)">
 ${mark()}
@@ -63,6 +64,9 @@ ${nodes}
 </svg>
 `;
 }
+
+const escapeXml = (text) =>
+  text.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 
 /** Renders an SVG string to PNG at `width` pixels wide. */
 export function png(svg, width) {

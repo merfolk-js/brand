@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { mark, markMono, markSmall } from './mark.mjs';
-import { TEXT_ROOM, fit, ogCard } from './og.mjs';
+import { TEXT_ROOM, fit, ogCard, png } from './og.mjs';
 import { name, run } from './text.mjs';
 import { LOGO, MODES, contrast, tokensCss } from './tokens.mjs';
 
@@ -141,4 +141,10 @@ test('long share-card lines shrink to stay inside the card', () => {
 
 test('short share-card lines keep their full size', () => {
   assert.deepEqual(fit({ title: 'merfolk-js', subtitle: 'Tools' }), { titleSize: 104, subtitleSize: 38 });
+});
+
+test('share-card text with markup characters still makes a well-formed, renderable card', () => {
+  const svg = ogCard({ title: 'kit', subtitle: 'Diagrams & "themes" <fast>' });
+  assert.match(svg, /aria-label="kit: Diagrams &amp; &quot;themes&quot; &lt;fast&gt;"/);
+  assert.equal(png(svg, 1200).subarray(1, 4).toString(), 'PNG');
 });
