@@ -1,6 +1,6 @@
-// Writes every brand asset from the drawings in mark.mjs, the colours in
-// tokens.mjs and Fredoka. Run with `pnpm build`; the output is committed.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// Makes every brand asset from the drawings in mark.mjs, the colours in
+// tokens.mjs and Fredoka. `pnpm build` writes them; the output is committed.
+import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ico } from './ico.mjs';
@@ -16,13 +16,9 @@ export const TAGLINE = 'A family of tools for Mermaid diagrams';
 export const PROJECTS = ['mermaid-lightbox', 'astro-mermaid-kit'];
 
 const n = (v) => Math.round(v * 100) / 100;
-const written = [];
-function write(path, data) {
-  const file = join(ROOT, path);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, data);
-  written.push(path);
-}
+/** Every asset, by path from the repository root. The tests compare these with the committed files. */
+export const FILES = new Map();
+const write = (path, data) => FILES.set(path, data);
 
 /** The four colourways every lockup comes in. */
 const WAYS = {
@@ -159,4 +155,11 @@ for (const mode of ['dark', 'light']) {
 // --- tokens --------------------------------------------------------------
 write('tokens.css', tokensCss());
 
-console.log(`wrote ${written.length} files`);
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  for (const [path, data] of FILES) {
+    const file = join(ROOT, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, data);
+  }
+  console.log(`wrote ${FILES.size} files`);
+}

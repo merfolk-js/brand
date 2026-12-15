@@ -4,7 +4,7 @@
 //   pnpm og "mermaid-lightbox" "Zoom and pan for Mermaid diagrams" out/card
 //
 // which writes out/card.svg and out/card.png. All text is outlined.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
@@ -18,13 +18,25 @@ const TEXT_X = 392; // where both lines of text start, right of the mark
 /** The width both lines of text must fit in. */
 export const TEXT_ROOM = OG.width - TEXT_X - left;
 
-/** Font sizes for the two lines: 104 and 38, or smaller where a line would run off the card. */
+/** The smallest sizes the two lines may shrink to and still be read in a link preview. */
+const FLOOR = { title: 44, subtitle: 24 };
+
+/**
+ * Font sizes for the two lines: 104 and 38, or smaller where a line would run
+ * off the card. Throws when a line is too long to fit at a readable size.
+ */
 export function fit({ title, subtitle }) {
-  const shrink = (size, width) => (width > TEXT_ROOM ? Math.floor((size * TEXT_ROOM) / width) : size);
+  const shrink = (line, text, size, width) => {
+    const fitted = width > TEXT_ROOM ? Math.floor((size * TEXT_ROOM) / width) : size;
+    if (fitted < FLOOR[line]) {
+      throw new Error(`the ${line} is too long to fit the card at ${FLOOR[line]}px or more: "${text}"`);
+    }
+    return fitted;
+  };
   const colours = { ink: '#000000', edge: '#000000' };
   return {
-    titleSize: shrink(104, name(title, { size: 104, colours }).width),
-    subtitleSize: shrink(38, run(subtitle, { size: 38, weight: 400 }).width),
+    titleSize: shrink('title', title, 104, name(title, { size: 104, colours }).width),
+    subtitleSize: shrink('subtitle', subtitle, 38, run(subtitle, { size: 38, weight: 400 }).width),
   };
 }
 
@@ -73,13 +85,19 @@ export function png(svg, width) {
   return new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [title, subtitle, out, mode = 'dark'] = process.argv.slice(2);
   if (!title || !subtitle || !out || !['dark', 'light'].includes(mode)) {
     console.error('usage: pnpm og <title> <subtitle> <output path without extension> [dark|light]');
     process.exit(1);
   }
-  const svg = ogCard({ title, subtitle, mode });
+  let svg;
+  try {
+    svg = ogCard({ title, subtitle, mode });
+  } catch (error) {
+    console.error(`og: ${error.message}`);
+    process.exit(1);
+  }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(`${out}.svg`, svg);
   writeFileSync(`${out}.png`, png(svg, OG.width));

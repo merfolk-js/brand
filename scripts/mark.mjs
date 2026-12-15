@@ -61,7 +61,7 @@ export function markMono(fill) {
 }
 
 /**
- * The small cut, for 16 to 32px (favicons). Thicker strokes, a larger root
+ * The small cut, for sizes below 24px and for favicons. Thicker strokes, a larger root
  * node and round feet in place of arrowheads, which close up at that size.
  * The prongs are 8 units wide at x = 8, 28 and 48, so at 16px each one lands
  * on two whole pixels.

@@ -26,6 +26,12 @@ export function xHeight(weight = 600) {
 /** One run of text with its baseline starting at (x, y): path data and advance width. */
 export function run(text, { x = 0, y = 0, size, weight = 600 }) {
   const f = font(weight);
+  // Only Fredoka's Latin subset is loaded. A character outside it would be
+  // drawn as an empty box, so refuse it instead.
+  const missing = [...new Set(text)].filter((ch) => f.charToGlyph(ch).index === 0);
+  if (missing.length > 0) {
+    throw new Error(`Fredoka's Latin subset has no glyph for: ${missing.join(' ')}`);
+  }
   return {
     d: f.getPath(text, x, y, size).toPathData(2),
     width: f.getAdvanceWidth(text, size),

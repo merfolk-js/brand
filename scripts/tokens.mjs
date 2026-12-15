@@ -1,5 +1,6 @@
-// Every brand colour, in one place. tokens.css and BRAND.md are written from
-// this file, and the tests check the text colours against their grounds.
+// Every brand colour, in one place. tokens.css is written from this file. The
+// tests check the text colours against their grounds, and that the tables in
+// BRAND.md, which are typed by hand, still match.
 
 /** The three logo colours. For shapes only: none of them passes 4.5:1 as text on white. */
 export const LOGO = { pink: '#e23d78', teal: '#0e9f8e', amber: '#f08c00' };

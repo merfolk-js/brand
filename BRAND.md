@@ -22,8 +22,8 @@ There are three cuts. Pick by size and by how many colours you have:
 
 | Cut | File | Use |
 | --- | --- | --- |
-| Full | `logo/mark.svg` | 32px and up, on any ground listed under [Grounds](#grounds) |
-| Small | `logo/mark-small.svg` | 16 to 32px: favicons, tab icons, list bullets |
+| Full | `logo/mark.svg` | 24px and up, on any ground listed under [Grounds](#grounds) |
+| Small | `logo/mark-small.svg` | Below 24px, and favicons at any size: tab icons, list bullets |
 | One colour | `logo/mark-black.svg`, `logo/mark-white.svg` | Print, engraving, stamps, and any ground the colours clash with |
 
 The small cut has thicker prongs, a larger root node and round feet in place of arrowheads. Its
@@ -112,10 +112,10 @@ On a mid-tone, a photo or any saturated colour, use a one-colour file.
 
 Fredoka is a display face here. Body text stays in each site's own font; a system stack is fine.
 
-To self-host it, install `@fontsource-variable/fredoka` (one file, every weight) or
-`@fontsource/fredoka` (one file per weight) and import the weights you use:
+To self-host it, install `@fontsource/fredoka` and import the weights you use:
 
 ```js
+import '@fontsource/fredoka/400.css';
 import '@fontsource/fredoka/600.css';
 ```
 
@@ -126,6 +126,10 @@ h1 {
 }
 ```
 
+`@fontsource-variable/fredoka` is the same face as one variable file. Its import is
+`import '@fontsource-variable/fredoka';` and its family name is `'Fredoka Variable'`, not
+`'Fredoka'`.
+
 ## Clear space and minimum sizes
 
 Keep a quarter of the mark's height clear on every side of the mark or a lockup. That is about
@@ -134,7 +138,7 @@ measure from the drawing, not the box.
 
 | Asset | Smallest size |
 | --- | --- |
-| Full mark | 32px high. Below that, switch to the small cut |
+| Full mark | 24px high. Below that, switch to the small cut |
 | Small cut | 16px |
 | Horizontal lockup | 24px high (about 100px wide) |
 | Stacked lockup | 64px high |
@@ -173,9 +177,10 @@ A project makes its own card with the same layout:
 pnpm og "mermaid-lightbox" "Zoom and pan for Mermaid diagrams" out/og-card
 ```
 
-That writes `out/og-card.svg` and `out/og-card.png`. Add `light` as a fourth argument for the
-light card. Both lines shrink to fit, so keep the second one under about 40 characters if you
-want it at full size.
+That writes `out/og-card.svg` and `out/og-card.png` (`out/` is git-ignored here). Add `light` as
+a fourth argument for the light card. Both lines shrink to fit, so keep the second one under
+about 40 characters if you want it at full size. A line too long to stay readable, or one with a
+character outside Fredoka's Latin set, is refused with a message.
 
 ## How each project shows the brand
 
@@ -198,7 +203,7 @@ For every project:
 ## Do
 
 - Use the files as they are, scaled in proportion.
-- Use the small cut below 32px.
+- Use the small cut below 24px.
 - Use a one-colour file when the ground is not on the list above.
 - Leave the clear space empty.
 

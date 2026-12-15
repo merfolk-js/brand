@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { FILES } from './build.mjs';
 import { mark, markMono, markSmall } from './mark.mjs';
 import { TEXT_ROOM, fit, ogCard, png } from './og.mjs';
 import { name, run } from './text.mjs';
@@ -40,6 +41,7 @@ test('no SVG needs a font, an embedded image or a mask', () => {
   for (const path of svgs) {
     const svg = read(path).toString();
     assert.doesNotMatch(svg, /<text|font-family|<image|<mask|<style|href=/, path);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity/, path);
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 [\d.]+ [\d.]+"/, path);
   }
 });
@@ -129,7 +131,7 @@ test('a name draws one edge per hyphen and quiets only a last word it is given a
 test('long share-card lines shrink to stay inside the card', () => {
   const card = {
     title: 'starlight-mermaid-starter',
-    subtitle: 'A Starlight documentation template with Mermaid diagrams built in',
+    subtitle: 'A Starlight docs template with Mermaid diagrams built in',
   };
   const { titleSize, subtitleSize } = fit(card);
   assert.ok(titleSize < 104 && subtitleSize < 38);
@@ -147,4 +149,47 @@ test('share-card text with markup characters still makes a well-formed, renderab
   const svg = ogCard({ title: 'kit', subtitle: 'Diagrams & "themes" <fast>' });
   assert.match(svg, /aria-label="kit: Diagrams &amp; &quot;themes&quot; &lt;fast&gt;"/);
   assert.equal(png(svg, 1200).subarray(1, 4).toString(), 'PNG');
+});
+
+test('the committed text assets are exactly what the build makes', () => {
+  // PNG and ICO bytes can differ between platforms, so those are checked by size above.
+  const text = [...FILES].filter(([path]) => /\.(svg|css|webmanifest)$/.test(path));
+  assert.ok(text.length >= 25);
+  for (const [path, data] of text) {
+    assert.equal(read(path).toString(), data, `${path} is stale: run pnpm build`);
+  }
+  for (const path of FILES.keys()) assert.ok(existsSync(join(ROOT, path)), path);
+});
+
+test('BRAND.md quotes the same colours and contrast ratios as the tokens', () => {
+  const guide = read('BRAND.md').toString();
+  for (const [name, hex] of Object.entries(LOGO)) {
+    assert.ok(guide.includes(`| \`--mf-${name}\` | \`${hex}\` |`), name);
+  }
+  for (const name of Object.keys(MODES.light)) {
+    const cell = (mode) => {
+      const hex = MODES[mode][name];
+      const ratio = /ink|muted|-text/.test(name) ? `${contrast(hex, MODES[mode].bg).toFixed(1)}:1` : '';
+      return `\`${hex}\` | ${ratio}`.trim();
+    };
+    assert.ok(guide.includes(`| \`--mf-${name}\` | ${cell('light')} | ${cell('dark')} |`), name);
+  }
+});
+
+test('BRAND.md and README.md only point at files that exist', () => {
+  for (const doc of ['BRAND.md', 'README.md']) {
+    const paths = read(doc).toString().match(/\b(?:logo|favicon|avatar|social)\/[\w./-]+\.(?:svg|png|ico|webmanifest)/g);
+    assert.ok(paths.length > 0, doc);
+    for (const path of paths) assert.ok(existsSync(join(ROOT, path)), `${doc}: ${path}`);
+  }
+});
+
+test('text the font cannot draw is refused, not drawn as boxes', () => {
+  assert.throws(() => run('łódź', { size: 40 }), /no glyph for: ł ź/);
+  assert.throws(() => ogCard({ title: 'kit', subtitle: 'схема' }), /no glyph/);
+});
+
+test('a share-card line too long to stay readable is refused', () => {
+  assert.throws(() => fit({ title: 'kit', subtitle: 'word '.repeat(60) }), /subtitle is too long/);
+  assert.throws(() => fit({ title: 'a-very-long-project-name-'.repeat(4), subtitle: 'x' }), /title is too long/);
 });
