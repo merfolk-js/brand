@@ -173,6 +173,12 @@ light and dark browser tabs.
 - [`social/cover-dark.png`](social/cover-dark.png) is a 1200x400 banner for a Ko-fi cover or any
   other 3:1 header: the mark, the name and the tagline, centred so a crop at either side keeps
   them. [`cover-light.png`](social/cover-light.png) is the same on white.
+- [`social/cover-joint-dark.png`](social/cover-joint-dark.png) puts merfolk-js beside its sister
+  project mermaid-lint, for the Ko-fi page that funds both, with a light twin
+  ([`cover-joint-light.png`](social/cover-joint-light.png)). The mermaid-lint mark is that project's
+  own brand, redrawn without its mask in [`scripts/sister.mjs`](scripts/sister.mjs) from
+  `packages/core/assets/favicon.svg` in jasonworden/mermaid-lint. Use it only beside merfolk-js
+  like this, and update the copy when the original changes.
 
 A project makes its own card with the same layout:
 

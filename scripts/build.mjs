@@ -3,7 +3,7 @@
 import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COVER, cover } from './cover.mjs';
+import { COVER, cover, jointCover } from './cover.mjs';
 import { ico } from './ico.mjs';
 import { mark, markMono, markSmall, svgDoc } from './mark.mjs';
 import { OG, ogCard, png } from './og.mjs';
@@ -158,6 +158,13 @@ for (const mode of ['dark', 'light']) {
   const svg = cover({ title: ORG, subtitle: TAGLINE, mode });
   write(`social/cover-${mode}.svg`, svg);
   write(`social/cover-${mode}.png`, png(svg, COVER.width));
+}
+
+// The same banner shared with the sister project, for the maintainer's Ko-fi page.
+for (const mode of ['dark', 'light']) {
+  const svg = jointCover({ subtitle: 'Open-source tools for Mermaid diagrams', mode });
+  write(`social/cover-joint-${mode}.svg`, svg);
+  write(`social/cover-joint-${mode}.png`, png(svg, COVER.width));
 }
 
 // --- tokens --------------------------------------------------------------
