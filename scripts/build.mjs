@@ -3,6 +3,7 @@
 import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COVER, cover } from './cover.mjs';
 import { ico } from './ico.mjs';
 import { mark, markMono, markSmall, svgDoc } from './mark.mjs';
 import { OG, ogCard, png } from './og.mjs';
@@ -150,6 +151,13 @@ for (const mode of ['dark', 'light']) {
   const svg = ogCard({ title: ORG, subtitle: TAGLINE, mode, org: true });
   write(`social/og-card-${mode}.svg`, svg);
   write(`social/og-card-${mode}.png`, png(svg, OG.width));
+}
+
+// The 3:1 banner, sized for a Ko-fi cover.
+for (const mode of ['dark', 'light']) {
+  const svg = cover({ title: ORG, subtitle: TAGLINE, mode });
+  write(`social/cover-${mode}.svg`, svg);
+  write(`social/cover-${mode}.png`, png(svg, COVER.width));
 }
 
 // --- tokens --------------------------------------------------------------
