@@ -2,7 +2,7 @@
 // name and its tagline, centred as one block so a crop at either side still
 // leaves it whole. All text is outlined.
 import { mark } from './mark.mjs';
-import { mermaidLintMark } from './sister.mjs';
+import { MERMAID_LINT_ACCENT, mermaidLintMark } from './sister.mjs';
 import { name, run, xHeight } from './text.mjs';
 import { LOGO, MODES } from './tokens.mjs';
 
@@ -60,10 +60,10 @@ export function jointCover({ subtitle, mode = 'dark' }) {
   const c = MODES[mode];
   const MAX = 1040;
   const base = { mark: 128, gap: 28, size: 64, split: 96 };
-  // mermaid-lint sets its name in one colour; merfolk-js quiets its "js".
+  // merfolk-js quiets its "js"; mermaid-lint sets "lint" in its site's accent.
   const sides = [
     { title: 'merfolk-js', draw: mark(), colours: { ink: c.ink, edge: LOGO.amber, last: c.muted } },
-    { title: 'mermaid-lint', draw: mermaidLintMark(c.bg), colours: { ink: c.ink, edge: LOGO.amber } },
+    { title: 'mermaid-lint', draw: mermaidLintMark(c.bg), colours: { ink: c.ink, edge: LOGO.amber, last: MERMAID_LINT_ACCENT[mode] } },
   ];
   const natural = (s) => base.mark + base.gap + name(s.title, { size: base.size, colours: s.colours }).width;
   const total = natural(sides[0]) + base.split + natural(sides[1]);

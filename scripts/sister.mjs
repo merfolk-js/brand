@@ -9,6 +9,13 @@
 import { LOGO } from './tokens.mjs';
 
 const BRISTLE = '#a81f55';
+
+/**
+ * The colour of "lint" in mermaid-lint's wordmark, per mode: its site's text
+ * accent (docs-site/src/styles/site.css and SiteTitle.astro). "mermaid" takes
+ * the ink colour and the hyphen is the amber edge, as in merfolk-js's names.
+ */
+export const MERMAID_LINT_ACCENT = { dark: '#8fd9bc', light: '#b3405f' };
 const HEAD = 'M26 34V23C26 13 40 7 62 4C54 10 46 18 46 27V34Z';
 const BRISTLES = 'M32.5 30V25C32.5 19 38 14 45 11M39.5 30V27C39.5 23 42 19 45.5 17';
 
