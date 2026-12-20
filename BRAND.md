@@ -170,6 +170,9 @@ light and dark browser tabs.
   [`avatar-light.png`](avatar/avatar-light.png) is the same on white.
 - [`social/og-card-dark.png`](social/og-card-dark.png) is the org's 1200x630 share card, with a
   light twin beside it.
+- [`social/cover-dark.png`](social/cover-dark.png) is a 1200x400 banner for a Ko-fi cover or any
+  other 3:1 header: the mark, the name and the tagline, centred so a crop at either side keeps
+  them. [`cover-light.png`](social/cover-light.png) is the same on white.
 
 A project makes its own card with the same layout:
 
