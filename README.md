@@ -33,6 +33,10 @@ pnpm build
 pnpm test
 ```
 
+## Maintainer
+
+The merfolk-js brand is created and maintained by [Jason Worden](https://github.com/jasonworden).
+
 ## Licence
 
 The scripts are [MIT](LICENSE). The merfolk-js name and logos are not open-licensed: see
