@@ -1,4 +1,4 @@
-// The 1200x400 cover for a Ko-fi page (or any 3:1 banner): the mark, the org's
+// The 3:1 cover for a Ko-fi page (or any 3:1 banner): the mark, the org's
 // name and its tagline, centred as one block so a crop at either side still
 // leaves it whole. All text is outlined.
 import { mark } from './mark.mjs';
@@ -7,6 +7,9 @@ import { name, run, xHeight } from './text.mjs';
 import { LOGO, MODES } from './tokens.mjs';
 
 export const COVER = { width: 1200, height: 400 };
+// Ko-fi shows the cover about 950px wide, so a 2x screen needs ~1900px. It also
+// cuts every upload to 256 colours, which shows far less at twice the size.
+export const COVER_PNG_WIDTH = COVER.width * 2;
 const MARK = 192; // the mark's side: its 64-unit grid at 3x
 const GAP = 48; // between the mark and the text
 const TITLE = 96;

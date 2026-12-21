@@ -72,10 +72,10 @@ test('PNG files are the sizes their names and uses call for', () => {
     'avatar/avatar-light.png': [1024, 1024],
     'social/og-card-dark.png': [1200, 630],
     'social/og-card-light.png': [1200, 630],
-    'social/cover-dark.png': [1200, 400],
-    'social/cover-light.png': [1200, 400],
-    'social/cover-joint-dark.png': [1200, 400],
-    'social/cover-joint-light.png': [1200, 400],
+    'social/cover-dark.png': [2400, 800],
+    'social/cover-light.png': [2400, 800],
+    'social/cover-joint-dark.png': [2400, 800],
+    'social/cover-joint-light.png': [2400, 800],
   };
   for (const [path, size] of Object.entries(sizes)) assert.deepEqual(pngSize(read(path)), size, path);
 });

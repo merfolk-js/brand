@@ -21,7 +21,7 @@ colours and type, clear space, and how each project shows the brand.
 | [`logo/projects/`](logo/projects) | Lockups for projects that use the org mark. |
 | [`favicon/`](favicon) | `favicon.svg`, `favicon.ico`, the Apple touch icon, 192 and 512px icons and `site.webmanifest`. |
 | [`avatar/`](avatar) | 1024px square avatars for GitHub and npm, dark and light. |
-| [`social/`](social) | The 1200x630 share card and the 1200x400 Ko-fi covers (merfolk-js alone, and beside mermaid-lint), dark and light. |
+| [`social/`](social) | The 1200x630 share card and the 2400x800 (3:1) Ko-fi covers (merfolk-js alone, and beside mermaid-lint), dark and light. |
 | [`tokens.css`](tokens.css) | The palette as CSS custom properties. |
 | [`scripts/`](scripts) | The drawings and the build that writes everything above. |
 

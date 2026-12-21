@@ -170,8 +170,8 @@ light and dark browser tabs.
   [`avatar-light.png`](avatar/avatar-light.png) is the same on white.
 - [`social/og-card-dark.png`](social/og-card-dark.png) is the org's 1200x630 share card, with a
   light twin beside it.
-- [`social/cover-dark.png`](social/cover-dark.png) is a 1200x400 banner for a Ko-fi cover or any
-  other 3:1 header: the mark, the name and the tagline, centred so a crop at either side keeps
+- [`social/cover-dark.png`](social/cover-dark.png) is a 2400x800 banner for a Ko-fi cover or any
+  other 3:1 header (twice Ko-fi's 1200x400, so it stays sharp on 2x screens): the mark, the name and the tagline, centred so a crop at either side keeps
   them. [`cover-light.png`](social/cover-light.png) is the same on white.
 - [`social/cover-joint-dark.png`](social/cover-joint-dark.png) puts merfolk-js beside its sister
   project mermaid-lint, for the Ko-fi page that funds both, with a light twin
