@@ -32,11 +32,13 @@ const brush = (pink, transform = '') =>
  * make a mermaid tail. `ground` is the colour behind it.
  */
 export function mermaidLintMark(ground, { pink, teal, amber } = LOGO) {
+  // The handle sits under the cup, as in the original. Both come after the
+  // gap's patch, which would otherwise clip the cup's top edge.
   return [
     brush(pink, 'matrix(-1 0 0 1 64 0)'),
     `<path d="${HEAD}" fill="${ground}" stroke="${ground}" stroke-width="6.5" stroke-linejoin="round"/>`,
     brush(pink),
-    `<path d="M18 38H46V40A9 9 0 0 1 37 49H27A9 9 0 0 1 18 40Z" fill="${amber}" stroke="${amber}" stroke-width="2" stroke-linejoin="round"/>`,
     `<path d="M32 51V59" stroke="${teal}" stroke-width="9" stroke-linecap="round"/>`,
+    `<path d="M18 38H46V40A9 9 0 0 1 37 49H27A9 9 0 0 1 18 40Z" fill="${amber}" stroke="${amber}" stroke-width="2" stroke-linejoin="round"/>`,
   ].join('\n');
 }
