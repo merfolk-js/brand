@@ -1,10 +1,8 @@
 # merfolk-js brand
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logo/lockup-horizontal-on-dark.svg">
-    <img src="logo/lockup-horizontal-on-light.svg" alt="merfolk-js" height="72">
-  </picture>
+  <img src="logo/lockup-horizontal-on-light.svg#gh-light-mode-only" alt="merfolk-js" height="72">
+  <img src="logo/lockup-horizontal-on-dark.svg#gh-dark-mode-only" alt="merfolk-js" height="72">
 </p>
 
 Logo, favicons and brand guide for [merfolk-js](https://github.com/merfolk-js), a family of tools

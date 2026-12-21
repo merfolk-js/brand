@@ -4,10 +4,8 @@ merfolk-js is a family of tools for [Mermaid](https://mermaid.js.org) diagrams. 
 its mark, wordmark, colours and type, and how each project in the family shows them.
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logo/lockup-horizontal-on-dark.svg">
-    <img src="logo/lockup-horizontal-on-light.svg" alt="merfolk-js" height="72">
-  </picture>
+  <img src="logo/lockup-horizontal-on-light.svg#gh-light-mode-only" alt="merfolk-js" height="72">
+  <img src="logo/lockup-horizontal-on-dark.svg#gh-dark-mode-only" alt="merfolk-js" height="72">
 </p>
 
 ## The mark
