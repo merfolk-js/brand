@@ -208,7 +208,8 @@ For every project:
   put its name in `PROJECTS` in `scripts/build.mjs` and run `pnpm build`.
 - Use the tokens for page colours, so a link is the same teal on every site.
 - A project with its own mark says where it belongs in words, not by adding the org mark beside
-  its own: a footer line such as "A merfolk-js project", linked to merfolkjs.com.
+  its own: a footer line such as "A merfolk-js project", linked to merfolkjs.com (until 2027-01-14, the
+  temporary mirror https://merfolk.jasonworden.com, since corporate filters block new domains).
 - One mark per lockup. Never the org mark and a project mark side by side.
 
 ## Do
