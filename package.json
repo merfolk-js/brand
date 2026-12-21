@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "og": "node scripts/og.mjs",
+    "check:upstream": "node scripts/upstream.mjs",
     "test": "node --test"
   },
   "packageManager": "pnpm@11.9.0",

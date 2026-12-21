@@ -170,9 +170,19 @@ light and dark browser tabs.
   [`avatar-light.png`](avatar/avatar-light.png) is the same on white.
 - [`social/og-card-dark.png`](social/og-card-dark.png) is the org's 1200x630 share card, with a
   light twin beside it.
-- [`social/cover-dark.png`](social/cover-dark.png) is a 1200x400 banner for a Ko-fi cover or any
-  other 3:1 header: the mark, the name and the tagline, centred so a crop at either side keeps
+- [`social/cover-dark.png`](social/cover-dark.png) is a 2400x800 banner for a Ko-fi cover or any
+  other 3:1 header (twice Ko-fi's 1200x400, so it stays sharp on 2x screens): the mark, the name and the tagline, centred so a crop at either side keeps
   them. [`cover-light.png`](social/cover-light.png) is the same on white.
+- [`social/cover-joint-dark.png`](social/cover-joint-dark.png) puts merfolk-js beside its sister
+  project mermaid-lint, for the Ko-fi page that funds both, with a light twin
+  ([`cover-joint-light.png`](social/cover-joint-light.png)). The mermaid-lint mark is that project's
+  own brand, redrawn without its mask in [`scripts/sister.mjs`](scripts/sister.mjs) from
+  `packages/core/assets/favicon.svg` in jasonworden/mermaid-lint. Use it only beside merfolk-js
+  like this, and update the copy when the original changes: a
+  byte-for-byte copy sits in [`vendor/mermaid-lint/`](vendor/mermaid-lint), `pnpm test` checks the
+  redrawn mark against it pixel by pixel, and `pnpm check:upstream` (run weekly in CI) says when
+  mermaid-lint's file has moved on. Its name follows mermaidlint.com's
+  header: "lint" in the site's accent, mint on dark and rose on light.
 
 A project makes its own card with the same layout:
 

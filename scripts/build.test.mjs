@@ -5,9 +5,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
 import { FILES } from './build.mjs';
 import { mark, markMono, markSmall } from './mark.mjs';
 import { TEXT_ROOM, fit, ogCard, png } from './og.mjs';
+import { mermaidLintMark } from './sister.mjs';
 import { name, run } from './text.mjs';
 import { LOGO, MODES, contrast, tokensCss } from './tokens.mjs';
 
@@ -72,8 +74,10 @@ test('PNG files are the sizes their names and uses call for', () => {
     'avatar/avatar-light.png': [1024, 1024],
     'social/og-card-dark.png': [1200, 630],
     'social/og-card-light.png': [1200, 630],
-    'social/cover-dark.png': [1200, 400],
-    'social/cover-light.png': [1200, 400],
+    'social/cover-dark.png': [2400, 800],
+    'social/cover-light.png': [2400, 800],
+    'social/cover-joint-dark.png': [2400, 800],
+    'social/cover-joint-light.png': [2400, 800],
   };
   for (const [path, size] of Object.entries(sizes)) assert.deepEqual(pngSize(read(path)), size, path);
 });
@@ -194,4 +198,23 @@ test('text the font cannot draw is refused, not drawn as boxes', () => {
 test('a share-card line too long to stay readable is refused', () => {
   assert.throws(() => fit({ title: 'kit', subtitle: 'word '.repeat(60) }), /subtitle is too long/);
   assert.throws(() => fit({ title: 'a-very-long-project-name-'.repeat(4), subtitle: 'x' }), /title is too long/);
+});
+
+test("the mermaid-lint mark matches mermaid-lint's own favicon.svg", () => {
+  // vendor/mermaid-lint/favicon.svg is a byte-for-byte copy of the original;
+  // `pnpm check:upstream` says when it falls behind. Both are drawn on the same
+  // ground at 256px and compared pixel by pixel.
+  const ground = '#11141c';
+  const box = (inner) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${ground}"/>${inner}</svg>`;
+  const original = read('vendor/mermaid-lint/favicon.svg')
+    .toString()
+    .replace(/^<svg[^>]*>|<\/svg>\s*$/g, '');
+  const render = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 256 } }).render().pixels;
+  const [want, got] = [render(box(original)), render(box(mermaidLintMark(ground)))];
+  let off = 0;
+  for (let i = 0; i < want.length; i++) if (Math.abs(want[i] - got[i]) > 8) off++;
+  // Edge anti-aliasing differs by a handful of values; a moved or missing
+  // shape changes thousands.
+  assert.ok(off < 200, `${off} of ${want.length} channel values differ`);
 });
