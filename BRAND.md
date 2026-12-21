@@ -178,7 +178,10 @@ light and dark browser tabs.
   ([`cover-joint-light.png`](social/cover-joint-light.png)). The mermaid-lint mark is that project's
   own brand, redrawn without its mask in [`scripts/sister.mjs`](scripts/sister.mjs) from
   `packages/core/assets/favicon.svg` in jasonworden/mermaid-lint. Use it only beside merfolk-js
-  like this, and update the copy when the original changes. Its name follows mermaidlint.com's
+  like this, and update the copy when the original changes: a
+  byte-for-byte copy sits in [`vendor/mermaid-lint/`](vendor/mermaid-lint), `pnpm test` checks the
+  redrawn mark against it pixel by pixel, and `pnpm check:upstream` (run weekly in CI) says when
+  mermaid-lint's file has moved on. Its name follows mermaidlint.com's
   header: "lint" in the site's accent, mint on dark and rose on light.
 
 A project makes its own card with the same layout:

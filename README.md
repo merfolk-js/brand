@@ -24,6 +24,7 @@ colours and type, clear space, and how each project shows the brand.
 | [`social/`](social) | The 1200x630 share card and the 2400x800 (3:1) Ko-fi covers (merfolk-js alone, and beside mermaid-lint), dark and light. |
 | [`tokens.css`](tokens.css) | The palette as CSS custom properties. |
 | [`scripts/`](scripts) | The drawings and the build that writes everything above. |
+| [`vendor/mermaid-lint/`](vendor/mermaid-lint) | A copy of mermaid-lint's logo, which the tests check the joint cover's copy against. Not merfolk-js's to use elsewhere. |
 
 ## Rebuilding
 
