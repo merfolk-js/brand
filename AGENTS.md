@@ -22,7 +22,7 @@ that copies it, in the same task. Each one's AGENTS.md or CONTRIBUTING.md names 
 | Repository | What it copies | Where |
 | --- | --- | --- |
 | `merfolk-js/merfolkjs.com` | `tokens.css`; the favicon set; `logo/lockup-horizontal-on-*.svg`; `logo/mark.svg`; the dark share card as `og-card.png` | `src/styles/tokens.css`, `public/` |
-| `merfolk-js/astro-mermaid-kit` | `logo/projects/astro-mermaid-kit-on-*.svg`; the favicon set; a share card from `pnpm og`; the token colours, typed into `merfolk.css` | `docs-site/src/assets/`, `docs-site/public/`, `docs-site/src/styles/merfolk.css` |
+| `merfolk-js/mermaid-kit` | `logo/projects/astro-mermaid-kit-on-*.svg`; the favicon set; a share card from `pnpm og`; the token colours, typed into `merfolk.css` | `docs-site/src/assets/`, `docs-site/public/`, `docs-site/src/styles/merfolk.css` |
 | `merfolk-js/mermaid-lightbox` | `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`; a share card from `pnpm og` | `demo/` |
 | `merfolk-js/starlight-mermaid-starter` | A share card drawn with `pnpm og` and the starter's own mark; the favicon set's sizes | `public/og-card.png`, `scripts/icons.mjs` |
 | `merfolk-js/.github` | Links to `logo/lockup-horizontal-on-*.svg` on `main`, not copies | `profile/README.md` |
